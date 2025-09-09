@@ -19,13 +19,13 @@ def bmp2C(fileName, fileout):
     read_data = f.read()
     f.close()
     print("\r\n", fileName)
-    print("full header hex", binascii.hexlify(read_data[0:0x3E]))
+    # print("full header hex", binascii.hexlify(read_data[0:0x3E]))
     contents = bytearray(read_data)
 
     # get file size
     header_data = [contents[2], contents[3], contents[4], contents[5]]
     fileSize = struct.unpack("I", bytearray(header_data))[0]
-    print("File Size:", fileSize)
+    print("Data Size:", fileSize)
 
     # Get the header offset amount
     data = [contents[10], contents[11], contents[12], contents[13]]
@@ -70,16 +70,14 @@ def bmp2C(fileName, fileout):
     outputString += '};'
 
     # print(fileout + "\r\n" + outputString)  #debug only
-    # Write outputString to File, according to FileName and FileOut
-    print('test')
 
+    # Write outputString to File, according to FileName and FileOut
     try:
         file_session = open(fileout, 'a')
         file_session.write(outputString)
         file_session.close()
     except:
         pass
-
 
     #if the file exists, append it
 
@@ -96,50 +94,35 @@ if __name__ == '__main__':
     except:
         pass
 
-    try:
-        os.mkdir('output/bg_assets')
-    except:
-        pass
-
-    try:
-        os.mkdir('output/font_assets')
-    except:
-        pass
-
-    try:
-        os.mkdir('output/icon_assets')
-    except:
-        pass
-
     # store array of .bmp file names in the BitMapAssets//bg_assets folder
     myBGAssets = glob.glob("BitMapAssets\\bg_assets\\*.bmp")
     # delete or rename old file
     try:
-        os.remove("output\\bg_assets\\bg_assets.c")
+        os.remove("output\\bg_assets.c")
     except:
         pass
         # for loop to print the names and header for each file
     for BGAsset in myBGAssets:
         # print(BGAsset)
-        bmp2C(BGAsset, "output\\bg_assets\\bg_assets.c")
+        bmp2C(BGAsset, "output\\bg_assets.c")
 
     # store array of .bmp file names in the BitMapAssets//font_assets folder
     myFontAssets = glob.glob("BitMapAssets\\font_assets\\*.bmp")
     try:
-        os.remove("output\\font_assets\\font_assets.c")
+        os.remove("output\\font_assets.c")
     except:
         pass
     for fontAsset in myFontAssets:
         # print(fontAsset)
-        bmp2C(fontAsset, "output\\font_assets\\font_assets.c")
+        bmp2C(fontAsset, "output\\font_assets.c")
 
     # store array of .bmp file names in the BitMapAssets//icon_assets folder
     myIconFileList = glob.glob("BitMapAssets\\icon_assets\\*.bmp")
     try:
-        os.remove("output\\icon_assets\\icon_assets.c")
+        os.remove("output\\icon_assets.c")
     except:
         pass
     for iconAsset in myIconFileList:
         # print(iconAsset)
-        bmp2C(iconAsset, "output\\icon_assets\\icon_assets.c")
+        bmp2C(iconAsset, "output\\icon_assets.c")
 
